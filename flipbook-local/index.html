@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>산만함에 대한 고찰</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>산만함에 대한 고찰</h1>
+    <button id="spine-button" type="button" disabled>책등 보기</button>
+  </header>
+
+  <main>
+    <p id="status" role="status"></p>
+
+    <section id="reader" aria-label="책 읽기" hidden>
+      <div id="stage">
+        <div id="book">
+          <div id="left" class="page"></div>
+          <div id="right" class="page"></div>
+          <div id="spine-edge" aria-hidden="true" hidden></div>
+          <div id="leaf" aria-hidden="true" hidden>
+            <div id="front-face" class="face"></div>
+            <div id="back-face" class="face"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="페이지 이동">
+        <button id="prev" type="button" aria-label="이전 페이지">←</button>
+        <output id="position" aria-live="polite"></output>
+        <button id="next" type="button" aria-label="다음 페이지">→</button>
+      </nav>
+      <input id="progress" type="range" min="0" value="0" aria-label="펼침면 선택">
+      <p class="hint">클릭 · 스와이프 · 방향키로 넘기기</p>
+    </section>
+  </main>
+
+  <dialog id="spine-dialog" aria-label="책등">
+    <form method="dialog"><button>닫기</button></form>
+    <img id="spine-image" alt="책등 디자인">
+  </dialog>
+</body>
+</html>
